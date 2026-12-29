@@ -1,19 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
-try{if(localStorage.getItem('nm_consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
-gtag('js', new Date());
-gtag('config', 'G-K09JLJC75L');
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-K09JLJC75L"></script>
-<script>
-function initApollo(){if(window.__nmApollo)return;window.__nmApollo=true;var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"6b0b164f618db2000c87a652"})},document.head.appendChild(o)}
-try{if(localStorage.getItem('nm_consent')==='granted'){initApollo();}}catch(e){}
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Single-Source Supply for Mechanical Installations | Nilda Mekanik</title>
@@ -40,9 +27,9 @@ try{if(localStorage.getItem('nm_consent')==='granted'){initApollo();}}catch(e){}
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" href="/assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 html{scroll-behavior:smooth}
 body{margin:0}
@@ -58,6 +45,10 @@ button[style*="background: #00409D"]:hover{background:#002E73 !important}
 .nf button:disabled{opacity:.6;cursor:wait}
 @media (max-width:760px){.navlink{display:none}}
 #cookie-bar[hidden]{display:none !important}
+.alt-link{font:inherit;font-size:15px;color:#C5CEDB;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.alt-link:hover{color:#fff}
+:focus-visible{outline:3px solid #00409D;outline-offset:2px}
+footer :focus-visible{outline-color:#fff}
 .card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 @media (max-width:760px){.hero-in{padding-top:48px !important;padding-bottom:64px !important}}
 </style>
@@ -258,6 +249,7 @@ button[style*="background: #00409D"]:hover{background:#002E73 !important}
 </div>
 <label>Your needs or project *<textarea name="message" rows="5" required placeholder="Example: VRF air conditioning for a 400 m² office in Istanbul"></textarea></label>
 <div><button type="submit" style="background: #00409D; color: #FFFFFF; border: 0; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 18px; padding: 16px 28px; display: inline-flex; align-items: center; gap: 12px">Request a quote<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"></path></svg></button></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #3F5478">We use your details to reply to you and prepare your quote. See our <a href="/en/privacy/">privacy notice</a>.</p>
 <p id="form-status" role="status" aria-live="polite" style="margin: 0; font-size: 16px; font-weight: 600"></p>
 </form>
 </div>
@@ -281,6 +273,7 @@ button[style*="background: #00409D"]:hover{background:#002E73 !important}
 <footer style="background: #041E47; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
 <div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.01em">Nilda Mekanik</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px"><a class="alt-link" href="/en/privacy/">Privacy notice</a><button type="button" class="alt-link" data-cookie-settings>Cookie choices</button></div>
 <div style="font-size: 15px; color: #C5CEDB">© 2026 Nilda Mekanik. Istanbul, Türkiye. nildamekanik.com</div>
 </div>
 </footer>
@@ -294,18 +287,14 @@ fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new For
 .catch(function(){s.style.color='#A4161A';s.textContent='The form could not be sent. Please email unal@nildamekanik.com.'})
 .finally(function(){b.disabled=false;b.innerHTML=label})})})();
 </script>
-<div id="cookie-bar" hidden style="position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 560px; margin: 0 auto; background: #FFFFFF; border: 1px solid #B9C3D3; box-shadow: 0 8px 24px rgba(4,30,71,.15); padding: 16px 20px; box-sizing: border-box; z-index: 50; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.45; color: #0A3478; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
-<span style="flex: 1 1 260px">We use cookies on this site to measure visits and see which companies visit. You can accept or reject them.</span>
+<div id="cookie-bar" role="region" aria-label="Cookie choices" hidden style="position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 620px; margin: 0 auto; background: #FFFFFF; border: 1px solid #B9C3D3; box-shadow: 0 8px 24px rgba(4,30,71,.15); padding: 16px 20px; box-sizing: border-box; z-index: 50; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.45; color: #0A3478; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<span style="flex: 1 1 300px">With your permission, we use Google Analytics to measure visits. It sets cookies. <a href="/en/privacy/#cookies">Details</a></span>
 <span style="display: flex; gap: 8px">
 <button type="button" data-c="denied" style="font: inherit; font-weight: 600; background: #FFFFFF; color: #00409D; border: 1px solid #00409D; padding: 8px 16px; cursor: pointer">Reject</button>
-<button type="button" data-c="granted" style="font: inherit; font-weight: 600; background: #00409D; color: #FFFFFF; border: 1px solid #00409D; padding: 8px 16px; cursor: pointer">Accept</button>
+<button type="button" data-c="granted" style="font: inherit; font-weight: 600; background: #FFFFFF; color: #00409D; border: 1px solid #00409D; padding: 8px 16px; cursor: pointer">Accept</button>
 </span>
 </div>
-<script>
-(function(){var bar=document.getElementById('cookie-bar'),v=null;try{v=localStorage.getItem('nm_consent')}catch(e){}
-if(!v){bar.hidden=false}
-bar.addEventListener('click',function(e){var c=e.target.getAttribute('data-c');if(!c)return;try{localStorage.setItem('nm_consent',c)}catch(x){}
-if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});initApollo()}bar.hidden=true})})();
-</script>
+<script src="/assets/consent.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "67a9b97bedfd4b069a8828322714dee6"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
